@@ -97,6 +97,10 @@ Program.Main
 3. Сборка: **Сборка → Пересобрать решение**.
 4. Запуск: `F5` (или `Ctrl+F5`).
 
+При первом открытии Visual Studio автоматически восстановит NuGet-пакеты
+(Ninject, EntityFramework, Dapper). Папка `packages` в репозиторий не включена,
+так как её содержимое восстанавливается из `packages.config`.
+
 Строка подключения находится в `Presenter/App.config`
 (`Data Source=(LocalDB)\MSSQLLocalDB`). Таблица `dbo.WaterBottles`
 создаётся автоматически при первом запуске.
