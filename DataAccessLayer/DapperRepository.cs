@@ -9,7 +9,7 @@ namespace DataAccessLayer.Dapper
     /// <summary>
     /// Универсальная реализация <see cref="IRepository{T}"/> на базе Dapper.
     /// Отвечает только за выполнение CRUD-операций: текст запросов строит
-    /// <see cref="DapperSqlBuilder{T}"/>, схему базы создаёт <see cref="DapperSchema"/>,
+    /// <see cref="DapperSqlBuilder"/>, схему базы создаёт <see cref="DapperSchema"/>,
     /// подключение предоставляет <see cref="DapperConnection"/>.
     /// </summary>
     /// <typeparam name="T">
@@ -39,7 +39,7 @@ namespace DataAccessLayer.Dapper
 
             using (var connection = DapperConnection.Create())
             {
-                connection.Execute(DapperSqlBuilder<T>.Insert, entity);
+                connection.Execute(DapperSqlBuilder.Insert, entity);
             }
         }
 
@@ -52,7 +52,7 @@ namespace DataAccessLayer.Dapper
         {
             using (var connection = DapperConnection.Create())
             {
-                connection.Execute(DapperSqlBuilder<T>.Delete, new { Id = id });
+                connection.Execute(DapperSqlBuilder.Delete, new { Id = id });
             }
         }
 
@@ -67,7 +67,7 @@ namespace DataAccessLayer.Dapper
         {
             using (var connection = DapperConnection.Create())
             {
-                return connection.Query<T>(DapperSqlBuilder<T>.SelectAll).ToList();
+                return connection.Query<T>(DapperSqlBuilder.SelectAll).ToList();
             }
         }
 
@@ -84,7 +84,7 @@ namespace DataAccessLayer.Dapper
             using (var connection = DapperConnection.Create())
             {
                 return connection.QueryFirstOrDefault<T>(
-                    DapperSqlBuilder<T>.SelectById, new { Id = id });
+                    DapperSqlBuilder.SelectById, new { Id = id });
             }
         }
 
@@ -102,7 +102,7 @@ namespace DataAccessLayer.Dapper
 
             using (var connection = DapperConnection.Create())
             {
-                connection.Execute(DapperSqlBuilder<T>.Update, entity);
+                connection.Execute(DapperSqlBuilder.Update, entity);
             }
         }
     }

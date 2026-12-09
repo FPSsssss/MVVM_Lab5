@@ -19,7 +19,7 @@ namespace DataAccessLayer.Dapper
         {
             using (var connection = DapperConnection.Create())
             {
-                connection.Execute(DapperSqlBuilder<T>.CreateTable);
+                connection.Execute(DapperSqlBuilder.CreateTable);
             }
         }
     }

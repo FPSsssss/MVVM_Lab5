@@ -7,7 +7,7 @@
            MinHeight="520" MinWidth="900"
            WindowStartupLocation="CenterScreen"
            FontSize="14">
-    <Grid Margin="12">
+    <Grid Margin="12,10,0,12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
