@@ -7,7 +7,7 @@ namespace ViewModels
     /// <summary>
     /// Базовый класс ViewModel в архитектуре MVVM (ViewModel First).
     /// Не знает о конкретном окне: запрос на открытие дочернего
-    /// ViewModel передаётся в <see cref="ViewModelManager"/>.
+    /// ViewModel передаётся менеджеру представлений (ViewManager).
     /// </summary>
     public abstract class ViewModel : INotifyPropertyChanged
     {
@@ -16,7 +16,7 @@ namespace ViewModels
 
         /// <summary>
         /// Запрошено открытие дочернего ViewModel (например, окна отчёта).
-        /// Событие обрабатывает <see cref="ViewModelManager"/>.
+        /// Событие обрабатывает ViewManager.
         /// </summary>
         public event Action<ViewModel> ChildViewModelRequested;
 

@@ -25,7 +25,6 @@ namespace Presenter
             viewManager.Register<BrandCountViewModel, BrandCountWindow>(() => new BrandCountWindow());
             viewManager.Register<AveragePriceViewModel, AveragePriceWindow>(() => new AveragePriceWindow());
 
-            var viewModelManager = new ViewModelManager(viewManager);
             var mainViewModel = new WaterBottleViewModel(model);
 
             Application application = new Application
@@ -33,7 +32,7 @@ namespace Presenter
                 ShutdownMode = ShutdownMode.OnMainWindowClose
             };
 
-            application.Startup += (sender, eventArgs) => viewModelManager.Show(mainViewModel);
+            application.Startup += (sender, eventArgs) => viewManager.Show(mainViewModel);
             application.Run();
         }
     }

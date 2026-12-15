@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using ViewModels;
 
 namespace WpfView
 {
     /// <summary>
     /// Менеджер окон слоя View. Хранит соответствие
-    /// "ViewModel -> View" и создаёт окна по зарегистрированным фабрикам.
+    /// "ViewModel -> View", создаёт и показывает окна по зарегистрированным
+    /// фабрикам, а также сам открывает дочерние окна по запросу ViewModel.
     /// Реализация не использует рефлексию и приведение типов:
     /// фабрики и проверки типов регистрируются явно.
     /// </summary>
@@ -39,6 +41,8 @@ namespace WpfView
 
         /// <summary>
         /// Показать окно для указанного ViewModel.
+        /// Менеджер сам создаёт View, назначает ему DataContext
+        /// и подписывается на запросы открытия дочерних окон.
         /// </summary>
         /// <param name="viewModel">ViewModel, для которого создаётся View.</param>
         public void Show(ViewModel viewModel)
@@ -66,9 +70,28 @@ namespace WpfView
 
             View view = registration.Create();
             view.AttachViewModel(viewModel);
+
+            // Первое показанное окно становится главным.
+            if (Application.Current != null && Application.Current.MainWindow == null)
+                Application.Current.MainWindow = view;
+            else if (Application.Current != null &&
+                     Application.Current.MainWindow != null &&
+                     !ReferenceEquals(Application.Current.MainWindow, view))
+                view.Owner = Application.Current.MainWindow;
+
             views[viewModel] = view;
 
-            view.Closed += (sender, args) => views.Remove(viewModel);
+            // ViewManager сам открывает дочерние окна по запросу ViewModel.
+            viewModel.ChildViewModelRequested += Show;
+
+            view.Closed += (sender, args) =>
+            {
+                viewModel.ChildViewModelRequested -= Show;
+                if (views.TryGetValue(viewModel, out View registered) &&
+                    ReferenceEquals(registered, view))
+                    views.Remove(viewModel);
+            };
+
             view.Show();
         }
 
